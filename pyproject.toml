@@ -1,0 +1,33 @@
+[project]
+name = "factorlab"
+version = "0.1.0"
+description = "Cross-sectional equity factor research: ICs, Fama-MacBeth with Newey-West errors, multiple-testing control, walk-forward long-short backtests"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Arman Chaudhury" }]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+live = ["yfinance>=0.2.40"]
+
+[project.scripts]
+factorlab = "factorlab.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/factorlab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
